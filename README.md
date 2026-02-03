@@ -4,6 +4,11 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
+<p align="center">
+  <img src="public/home.png" alt="HomeUI" width="49%" />
+  <img src="public/editor.png" alt="EditorUI" width="49%" />
+</p>
+
 ## Features
 
 - **100% Client-Side Processing**: Images never leave your device.
