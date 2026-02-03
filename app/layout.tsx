@@ -15,7 +15,7 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Watermark Studio - Đóng watermark chuyên nghiệp",
+  title: "Tile Watermark - Đóng watermark chuyên nghiệp",
   description:
     "Tool đóng watermark vào ảnh nhanh chóng, chạy hoàn toàn trên trình duyệt. Hỗ trợ text, logo, và tùy chỉnh đa dạng.",
 };

@@ -1,4 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# tile water mark
+
+**tile water mark** is a professional, client-side tool for adding repeating watermarks to images. Securely watermark your images directly in your browser without uploading files to any server.
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+
+## Features
+
+- **100% Client-Side Processing**: Images never leave your device.
+- **Tile Watermarking**: Automatically repeat your text or logo across the entire image.
+- **Real-time Preview**: See changes instantly as you adjust settings.
+- **Customizable**: Adjust text, opacity, rotation, gap, and more.
+- **High Quality Export**: Download your watermarked images in full quality.
+
+## Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (React 19)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Font**: Poppins & Open Sans
 
 ## Getting Started
 
@@ -16,21 +35,12 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  **Upload Image**: Drag and drop or select an image to watermark.
+2.  **Configure**: Use the sidebar to set your watermark text or upload a logo. Adjust opacity, angle, and spacing.
+3.  **Export**: Click "Export Image" to download your processed file.
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.

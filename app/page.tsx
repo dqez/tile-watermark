@@ -43,9 +43,9 @@ export default function Home() {
           </div>
           <div>
             <h1 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
-              Watermark Studio{" "}
-              <span className="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold border border-blue-500/20">
-                Beta
+              Tile Watermark{" "}
+              <span className="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded-full tracking-wider font-semibold border border-blue-500/20">
+                dqez
               </span>
             </h1>
           </div>
