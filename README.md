@@ -1,6 +1,6 @@
-# tile water mark
+# Tile Watermark
 
-**tile water mark** is a professional, client-side tool for adding repeating watermarks to images. Securely watermark your images directly in your browser without uploading files to any server.
+**Tile Watermark** is a professional, client-side tool for adding repeating watermarks to images. Securely watermark your images directly in your browser without uploading files to any server.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
