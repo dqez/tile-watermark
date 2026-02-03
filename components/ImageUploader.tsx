@@ -9,11 +9,14 @@ interface ImageUploaderProps {
   error: string | null;
 }
 
+import { useLanguage } from "@/contexts/LanguageContext";
+
 export function ImageUploader({
   onUpload,
   isLoading,
   error,
 }: ImageUploaderProps) {
+  const { t } = useLanguage();
   const [isDragOver, setIsDragOver] = useState(false);
 
   const handleDrop = useCallback(
@@ -91,11 +94,9 @@ export function ImageUploader({
 
           <div className="space-y-2">
             <h3 className="text-xl font-semibold text-slate-200">
-              {isDragOver ? "Thả ảnh vào đây!" : "Tải lên ảnh của bạn"}
+              {isDragOver ? t("dropZoneDragOver") : t("dropZoneIdle")}
             </h3>
-            <p className="text-slate-400 text-sm">
-              Kéo thả hoặc click để chọn file
-            </p>
+            <p className="text-slate-400 text-sm">{t("dropZoneSubtitle")}</p>
           </div>
 
           <div className="flex items-center gap-3 mt-2 text-xs text-slate-500 font-medium bg-slate-900/50 px-3 py-1.5 rounded-full border border-slate-800">

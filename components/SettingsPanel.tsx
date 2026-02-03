@@ -15,23 +15,26 @@ interface SettingsPanelProps {
   onChange: (updates: Partial<WatermarkConfig>) => void;
 }
 
+import { useLanguage } from "@/contexts/LanguageContext";
+
 export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
+  const { t } = useLanguage();
   return (
     <div className="glass-panel rounded-2xl p-6 space-y-8 h-full overflow-y-auto animate-fade-in-up animate-delay-200">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-white flex items-center gap-2">
           <Layers size={18} className="text-blue-400" />
-          Style & Config
+          {t("settingsTitle")}
         </h2>
       </div>
 
       {/* Watermark Type Segmented Control */}
       <div className="p-1 bg-slate-900/80 rounded-xl flex gap-1 border border-slate-800">
         {[
-          { id: "text", icon: Type, label: "Text" },
-          { id: "logo", icon: ImageIcon, label: "Logo" },
-          { id: "both", icon: Layers, label: "Both" },
+          { id: "text", icon: Type, label: t("typeText") },
+          { id: "logo", icon: ImageIcon, label: t("typeLogo") },
+          { id: "both", icon: Layers, label: t("typeBoth") },
         ].map((type) => (
           <button
             key={type.id}
@@ -55,20 +58,20 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
         {/* Content Section */}
         <section className="space-y-4">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-            Content
+            {t("contentSection")}
           </h3>
 
           {(config.type === "text" || config.type === "both") && (
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-300">
-                Text Content
+                {t("textContent")}
               </label>
               <input
                 type="text"
                 value={config.text}
                 onChange={(e) => onChange({ text: e.target.value })}
                 className="w-full bg-slate-900/80 border border-slate-700/50 rounded-lg px-4 py-2.5 text-sm text-white focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all placeholder:text-slate-600"
-                placeholder="Enter watermark text..."
+                placeholder={t("textPlaceholder")}
               />
             </div>
           )}
@@ -76,7 +79,7 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
           {(config.type === "logo" || config.type === "both") && (
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-300">
-                Upload Logo
+                {t("uploadLogo")}
               </label>
               <div className="relative">
                 <input
@@ -115,11 +118,13 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
         {/* Appearance Section */}
         <section className="space-y-6">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-            Appearance
+            {t("appearanceSection")}
           </h3>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Color</label>
+            <label className="text-sm font-medium text-slate-300">
+              {t("color")}
+            </label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
@@ -138,7 +143,7 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
 
           <div className="space-y-3">
             <label className="text-sm font-medium text-slate-300 flex justify-between">
-              Opacity
+              {t("opacity")}
               <span className="text-xs text-slate-500 bg-slate-900 px-2 py-0.5 rounded">
                 {config.opacity}%
               </span>
@@ -155,7 +160,7 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
           {(config.type === "text" || config.type === "both") && (
             <div className="space-y-3">
               <label className="text-sm font-medium text-slate-300 flex justify-between">
-                Font Size
+                {t("fontSize")}
                 <span className="text-xs text-slate-500 bg-slate-900 px-2 py-0.5 rounded">
                   {config.fontSize}px
                 </span>
@@ -173,7 +178,7 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
           {(config.type === "logo" || config.type === "both") && (
             <div className="space-y-3">
               <label className="text-sm font-medium text-slate-300 flex justify-between">
-                Logo Size
+                {t("logoSize")}
                 <span className="text-xs text-slate-500 bg-slate-900 px-2 py-0.5 rounded">
                   {config.logoWidth}px
                 </span>
@@ -194,12 +199,12 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
         {/* Layout Section */}
         <section className="space-y-6">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-            <Move size={12} /> Layout
+            <Move size={12} /> {t("layoutSection")}
           </h3>
 
           <div className="space-y-3">
             <label className="text-sm font-medium text-slate-300 flex justify-between">
-              Gap Spacing
+              {t("gapSpacing")}
               <span className="text-xs text-slate-500 bg-slate-900 px-2 py-0.5 rounded">
                 {config.spacing}px
               </span>
@@ -215,7 +220,7 @@ export function SettingsPanel({ config, onChange }: SettingsPanelProps) {
 
           <div className="space-y-3">
             <label className="text-sm font-medium text-slate-300 flex justify-between">
-              Angle
+              {t("angle")}
               <span className="text-xs text-slate-500 bg-slate-900 px-2 py-0.5 rounded flex items-center gap-1">
                 <RotateCcw size={10} /> {config.rotation}°
               </span>

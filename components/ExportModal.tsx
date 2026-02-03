@@ -12,6 +12,8 @@ interface ExportModalProps {
   onUpdateOptions: (updates: Partial<ExportOptions>) => void;
 }
 
+import { useLanguage } from "@/contexts/LanguageContext";
+
 export function ExportModal({
   isOpen,
   onClose,
@@ -19,6 +21,7 @@ export function ExportModal({
   exportOptions,
   onUpdateOptions,
 }: ExportModalProps) {
+  const { t } = useLanguage();
   const [isExporting, setIsExporting] = useState(false);
 
   if (!isOpen) return null;
@@ -30,7 +33,7 @@ export function ExportModal({
       onClose();
     } catch (error) {
       console.error("Export failed:", error);
-      alert("Xuất file thất bại. Vui lòng thử lại.");
+      alert(t("exportFailure"));
     } finally {
       setIsExporting(false);
     }
@@ -48,7 +51,9 @@ export function ExportModal({
       <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/50 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-slate-800/50">
-          <h2 className="text-xl font-semibold text-white">Xuất ảnh</h2>
+          <h2 className="text-xl font-semibold text-white">
+            {t("exportModalTitle")}
+          </h2>
           <button
             onClick={onClose}
             className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
@@ -64,7 +69,7 @@ export function ExportModal({
               htmlFor="filename"
               className="text-sm font-medium text-slate-300"
             >
-              Tên file
+              {t("filenameLabel")}
             </label>
             <input
               id="filename"
@@ -72,19 +77,19 @@ export function ExportModal({
               value={exportOptions.filename}
               onChange={(e) => onUpdateOptions({ filename: e.target.value })}
               className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all placeholder:text-slate-600"
-              placeholder="Nhập tên file..."
+              placeholder={t("filenamePlaceholder")}
             />
           </div>
 
           {/* Format */}
           <div className="space-y-3">
             <label className="text-sm font-medium text-slate-300">
-              Định dạng
+              {t("format")}
             </label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { id: "png", label: "PNG", desc: "Best quality" },
-                { id: "jpeg", label: "JPEG", desc: "Small file size" },
+                { id: "png", label: "PNG", desc: t("bestQuality") },
+                { id: "jpeg", label: "JPEG", desc: t("smallFileSize") },
               ].map((fmt) => (
                 <button
                   key={fmt.id}
@@ -117,7 +122,7 @@ export function ExportModal({
                 htmlFor="quality"
                 className="text-sm font-medium text-slate-300 flex justify-between"
               >
-                Chất lượng
+                {t("quality")}
                 <span className="text-xs text-slate-500 bg-slate-950 px-2 py-0.5 rounded">
                   {exportOptions.quality}%
                 </span>
@@ -144,7 +149,7 @@ export function ExportModal({
             onClick={onClose}
             disabled={isExporting}
           >
-            Hủy
+            {t("cancel")}
           </button>
           <button
             className="flex items-center gap-2 px-6 py-2.5 bg-linear-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white rounded-lg font-medium shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed"
@@ -156,7 +161,7 @@ export function ExportModal({
             ) : (
               <Download size={20} />
             )}
-            {isExporting ? "Đang xuất..." : "Tải xuống"}
+            {isExporting ? t("exporting") : t("download")}
           </button>
         </div>
       </div>
