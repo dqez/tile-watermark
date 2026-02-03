@@ -1,65 +1,146 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useCallback } from "react";
+import { ImageUploader } from "@/components/ImageUploader";
+import { WatermarkCanvas } from "@/components/WatermarkCanvas";
+import { SettingsPanel } from "@/components/SettingsPanel";
+import { ExportModal } from "@/components/ExportModal";
+import { useImageUpload } from "@/hooks/useImageUpload";
+import { useWatermark } from "@/hooks/useWatermark";
+import { Download, Layout, Sparkles } from "lucide-react";
 
 export default function Home() {
+  const { imageState, uploadImage, clearImage } = useImageUpload();
+  const {
+    config,
+    exportOptions,
+    updateConfig,
+    updateExportOptions,
+    exportImage,
+  } = useWatermark();
+  const [canvasElement, setCanvasElement] = useState<HTMLCanvasElement | null>(
+    null,
+  );
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+
+  const handleCanvasReady = useCallback((canvas: HTMLCanvasElement) => {
+    setCanvasElement(canvas);
+  }, []);
+
+  const handleExport = useCallback(async () => {
+    if (canvasElement) {
+      await exportImage(canvasElement);
+    }
+  }, [canvasElement, exportImage]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="h-screen flex flex-col overflow-hidden bg-slate-900 text-slate-200">
+      {/* App Header */}
+      <header className="h-16 border-b border-slate-800/50 bg-slate-900/50 backdrop-blur-xl flex items-center justify-between px-6 z-50">
+        <div className="flex items-center gap-3">
+          <div className="bg-linear-to-tr from-blue-600 to-purple-600 p-2 rounded-lg shadow-lg shadow-blue-500/20">
+            <Layout size={20} className="text-white" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+              Watermark Studio{" "}
+              <span className="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold border border-blue-500/20">
+                Beta
+              </span>
+            </h1>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {imageState.dataUrl && (
+          <div className="flex items-center gap-3">
+            <button
+              onClick={clearImage}
+              className="px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
+            >
+              Start Over
+            </button>
+            <button
+              onClick={() => setIsExportModalOpen(true)}
+              disabled={!canvasElement}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium transition-all shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Download size={16} />
+              Export Image
+            </button>
+          </div>
+        )}
+      </header>
+
+      {/* Main Workspace */}
+      <div className="flex-1 flex overflow-hidden relative">
+        {!imageState.dataUrl ? (
+          // Empty State / Upload View
+          <div className="w-full flex flex-col items-center justify-center p-6 relative">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl mix-blend-screen animate-pulse" />
+            </div>
+
+            <div className="relative z-10 w-full max-w-2xl text-center mb-12 animate-fade-in-up">
+              <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-linear-to-r from-white via-blue-100 to-slate-300 mb-6 drop-shadow-sm">
+                Mark your work professionally.
+              </h1>
+              <p className="text-lg text-slate-400 max-w-lg mx-auto leading-relaxed">
+                Secure your images with custom text or logo watermarks directly
+                in your browser. No uploads to server, 100% private.
+              </p>
+            </div>
+
+            <ImageUploader
+              onUpload={uploadImage}
+              isLoading={imageState.isLoading}
+              error={imageState.error}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+            {/* Feature Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-12 animate-fade-in-up animate-delay-200">
+              {[
+                "Local Processing",
+                "Real-time Preview",
+                "High Quality Export",
+              ].map((feature, i) => (
+                <div
+                  key={i}
+                  className="flex items-center gap-2 px-4 py-2 bg-slate-800/50 rounded-full border border-slate-700/50 text-slate-400 text-sm"
+                >
+                  <Sparkles size={14} className="text-blue-400" /> {feature}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          // Editor Workspace
+          <>
+            {/* Left: Canvas Area */}
+            <div className="flex-1 bg-slate-950 relative overflow-hidden flex items-center justify-center p-8">
+              <WatermarkCanvas
+                imageDataUrl={imageState.dataUrl}
+                config={config}
+                onCanvasReady={handleCanvasReady}
+              />
+            </div>
+
+            {/* Right: Settings Sidebar */}
+            <div className="w-[360px] bg-slate-900/50 border-l border-slate-800/50 backdrop-blur-xl h-full flex flex-col z-20 shadow-2xl">
+              <div className="flex-1 overflow-hidden p-6">
+                <SettingsPanel config={config} onChange={updateConfig} />
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        onExport={handleExport}
+        exportOptions={exportOptions}
+        onUpdateOptions={updateExportOptions}
+      />
+    </main>
   );
 }
